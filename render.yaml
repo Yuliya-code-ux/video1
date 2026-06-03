@@ -1,0 +1,24 @@
+# Деплой: GitHub → Render.com
+# 1) Загрузите проект на GitHub (см. GITHUB.md)
+# 2) render.com → Sign in with GitHub → New → Blueprint → выберите репозиторий
+
+services:
+  - type: web
+    name: video-document
+    runtime: docker
+    plan: standard
+    region: frankfurt
+    healthCheckPath: /api/health
+    envVars:
+      - key: DEPLOY_MODE
+        value: cloud
+      - key: ACCESS_PASSWORD
+        sync: false
+      - key: MAX_UPLOAD_MB
+        value: "200"
+      - key: WHISPER_MODEL
+        value: base
+      - key: FILE_TTL_HOURS
+        value: "2"
+      - key: RESULT_TTL_MINUTES
+        value: "60"
